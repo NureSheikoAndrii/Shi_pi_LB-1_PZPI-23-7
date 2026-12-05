@@ -34,7 +34,7 @@
 - **AC-03-01 (позитивний):** Given заявка OPEN, When `PATCH /issues/1 {"title":"New"}`, Then `200`, `title` змінено, інші поля без змін.
 - **AC-03-02 (null assignee):** Given `assignee_id=1`, When `PATCH {"assignee_id":null}`, Then `200`, `assignee_id=null`.
 - **AC-03-03 (атомарність):** Given валідний `title` і невалідний `priority="urgent"`, When `PATCH`, Then `422`, `title` **НЕ** змінився.
-- **AC-03-04 (закрита):** Given `status=CLOSED`, When `PATCH {"title":"X"}`, Then `409`, `title` без змін.
+- **AC-03-04 (закрита):** Given `status=CLOSED`, When `PATCH {"title":"X"}`, Then `409`, `title` без змін, (PATCH заборонено для CLOSED).
 - **AC-03-05 (порожній body):** Given `{}`, When `PATCH /issues/1`, Then `422`, без змін.
 - **AC-03-06 (null для title):** Given `{"title":null}`, When `PATCH`, Then `422`, без змін.
 - **AC-03-07 (невідоме поле):** Given `{"status":"CLOSED"}` через PATCH (не через `/status`), When `PATCH`, Then `422`, без змін.
