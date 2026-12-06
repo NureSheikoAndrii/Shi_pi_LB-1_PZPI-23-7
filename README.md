@@ -17,7 +17,7 @@
 | [`docs/adr.md`](docs/adr.md) | 2 ADR: SQLite + локальний запуск; ізоляція AI-компонента |
 | [`docs/traceability.md`](docs/traceability.md) | Матриця простежуваності FR → US/AC → API → тест; покриття 100% |
 | [`docs/ai-log.md`](docs/ai-log.md) | Журнал AI-взаємодій: Запис 0 (до AI), Запис 1 (критичний діалог з ChatGPT), Запис 2 (перехресна перевірка) |
-| [`docs/ai-responses/`](docs/ai-responses/) | Повні тексти відповідей AI (доказова база) |
+| [`docs/ai-responses/`](docs/ai-responses/) | Повні тексти відповідей AI |
 
 ---
 
