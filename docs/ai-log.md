@@ -185,3 +185,33 @@
 Кожен пункт відповіді AI звірено з **моєю** методичкою (розділ 3) і моїми файлами. ChatGPT **не бачив** повних файлів, тому його відповідь — це **загальна оцінка**, а не **конкретне рев'ю**. Це **валідний** результат: модель **не галюцинує**, а чесно каже, чого їй не вистачає.
 
 **Висновок:** суперечностей у **моїх** файлах не виявлено. Єдина «знахідка» AI — це порівняння з **стороннім** документом (`SD_Spec.docx`), який **не стосується** моєї ЛР1.
+
+## Запис 4 — Зріз A (AI-патч через чат, Skill tracker-slice v0)
+
+**Запит:** «Використай Skill tracker-slice для зрізу A: створення та читання
+заявок (POST /issues, GET /issues, GET /issues/{id}) + тести T01-T03.
+Контекст: docs/requirements.md (§Модель даних, §Каталог помилок, §Сортування),
+docs/api-contract.md (§3-5), SKILL.md, references/slices.md (Slice A).
+Дозволені файли: app/routes.py, app/services.py, app/schemas.py,
+app/database.py, tests/test_issues.py. Не змінюй API, залежності, docs/.
+Не додавай FR-08.»
+
+**Відповідь:** повний текст — у `docs/ai-responses/04-slice-a.md`.
+
+**Перевірка проти специфікації:**
+- title trim + 3..120 — виявлено баг порядку валідації: Field(min/max)
+  спрацьовував ДО field_validator (mode="after"), тому "  ab  " (6 символів
+  до trim) проходив min_length=3, а після trim ставав 2. Виправлено:
+  field_validator(..., mode="before") — trim ДО перевірки довжини.
+- defaults: status=OPEN, priority=medium, description="", assignee_id=null — так
+- created_at UTC ISO — так
+- GET /issues ORDER BY created_at ASC, id ASC — так
+- порожній список → 200 [] — так
+- GET /issues/{id} → 200/404 — так
+
+**Прийнято:** усе, крім порядку валідації title.
+**Відхилено/виправлено:** field_validator переведено в mode="before".
+**Перевірене ризикове місце:** порядок trim vs min_length/max_length у Pydantic v2.
+
+**Обмеження:** чат-асистент без автоматичного вибору Skill; Skill і потрібні
+розділи docs/ передані в запит вручну. Зазначено як обмеження в звіті.
