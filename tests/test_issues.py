@@ -1,6 +1,9 @@
-"""Slice A tests: T01, T02, T03."""
+"""Tests for issues: Slice A (T01-T03) + Slice B (T07-T10, T14)."""
 import pytest
 
+# ============================================================
+# Slice A — T01, T02, T03
+# ============================================================
 
 # --- T01: create with minimal body ---
 def test_create_issue_defaults(client):
@@ -20,12 +23,12 @@ def test_create_issue_defaults(client):
 @pytest.mark.parametrize(
     "title,expected",
     [
-        ("ab", 422),           # 2 after trim -> too short
-        ("abc", 201),          # 3 -> ok
-        ("  abc  ", 201),      # trim -> 3 -> ok
-        ("  ab  ", 422),       # trim -> 2 -> too short
-        ("a" * 120, 201),      # 120 -> ok
-        ("a" * 121, 422),      # 121 -> too long
+        ("ab", 422),
+        ("abc", 201),
+        ("  abc  ", 201),
+        ("  ab  ", 422),
+        ("a" * 120, 201),
+        ("a" * 121, 422),
     ],
 )
 def test_title_boundaries(client, title, expected):
@@ -59,3 +62,111 @@ def test_empty_list_returns_empty_array(client):
     r = client.get("/issues")
     assert r.status_code == 200
     assert r.json() == []
+
+
+# ============================================================
+# Slice B — T07, T08, T09, T10, T14
+# ============================================================
+
+# --- T07: partial PATCH; null for title/priority forbidden ---
+def test_patch_partial_and_null_rules(client):
+    r = client.post("/issues", json={"title": "Original", "description": "d"})
+    iid = r.json()["id"]
+
+    r = client.patch(f"/issues/{iid}", json={"priority": "high"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["priority"] == "high"
+    assert body["title"] == "Original"
+    assert body["description"] == "d"
+
+    assert client.patch(f"/issues/{iid}", json={"title": None}).status_code == 422
+    assert client.patch(f"/issues/{iid}", json={"priority": None}).status_code == 422
+    assert client.patch(f"/issues/{iid}", json={"description": None}).status_code == 422
+
+
+# --- T08: assignee known/null/unknown ---
+def test_assignee_rules(client):
+    iid = client.post("/issues", json={"title": "Assign me"}).json()["id"]
+
+    r = client.patch(f"/issues/{iid}", json={"assignee_id": 1})
+    assert r.status_code == 200
+    assert r.json()["assignee_id"] == 1
+
+    r = client.patch(f"/issues/{iid}", json={"assignee_id": None})
+    assert r.status_code == 200
+    assert r.json()["assignee_id"] is None
+
+    r = client.patch(f"/issues/{iid}", json={"assignee_id": 999})
+    assert r.status_code == 422
+
+
+# --- T09: allowed transition; same-state -> 200 ---
+def test_status_transitions_allowed_and_same(client):
+    iid = client.post("/issues", json={"title": "Move"}).json()["id"]
+
+    r = client.patch(f"/issues/{iid}/status", json={"status": "OPEN"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "OPEN"
+
+    r = client.patch(f"/issues/{iid}/status", json={"status": "IN_PROGRESS"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "IN_PROGRESS"
+
+    r = client.patch(f"/issues/{iid}/status", json={"status": "IN_PROGRESS"})
+    assert r.status_code == 200
+
+    r = client.patch(f"/issues/{iid}/status", json={"status": "CLOSED"})
+    assert r.status_code == 200
+    assert r.json()["status"] == "CLOSED"
+
+    r = client.patch(f"/issues/{iid}/status", json={"status": "CLOSED"})
+    assert r.status_code == 200
+
+
+# --- T10: CLOSED -> OPEN = 409, status unchanged ---
+def test_closed_cannot_reopen(client):
+    iid = client.post("/issues", json={"title": "Close me"}).json()["id"]
+    client.patch(f"/issues/{iid}/status", json={"status": "CLOSED"})
+
+    r = client.patch(f"/issues/{iid}/status", json={"status": "OPEN"})
+    assert r.status_code == 409
+    assert client.get(f"/issues/{iid}").json()["status"] == "CLOSED"
+
+    r = client.patch(f"/issues/{iid}/status", json={"status": "IN_PROGRESS"})
+    assert r.status_code == 409
+
+    r = client.patch(f"/issues/{iid}", json={"title": "New title"})
+    assert r.status_code == 409
+
+
+# --- T14: empty PATCH, unknown field, status via general PATCH -> 422 ---
+def test_patch_invalid_bodies(client):
+    iid = client.post("/issues", json={"title": "Validate"}).json()["id"]
+
+    assert client.patch(f"/issues/{iid}", json={}).status_code == 422
+    assert client.patch(f"/issues/{iid}", json={"unknown": 1}).status_code == 422
+    assert client.patch(f"/issues/{iid}", json={"status": "CLOSED"}).status_code == 422
+
+
+# --- Atomicity: valid + invalid in one body -> 422, nothing saved ---
+def test_patch_atomic(client):
+    iid = client.post("/issues", json={"title": "Atomic"}).json()["id"]
+    r = client.patch(
+        f"/issues/{iid}",
+        json={"title": "Changed", "priority": "bogus"},
+    )
+    assert r.status_code == 422
+    assert client.get(f"/issues/{iid}").json()["title"] == "Atomic"
+
+
+# --- 404 on unknown issue for both PATCH routes ---
+def test_patch_unknown_issue_404(client):
+    assert (
+        client.patch("/issues/99999", json={"title": "Valid title"}).status_code
+        == 404
+    )
+    assert (
+        client.patch("/issues/99999/status", json={"status": "CLOSED"}).status_code
+        == 404
+    )

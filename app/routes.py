@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Request
 
 from . import services
-from .schemas import IssueCreate
+from .schemas import IssueCreate, IssuePatch, StatusUpdate
 
 router = APIRouter()
 
@@ -38,4 +38,32 @@ def get_issue(issue_id: int, request: Request):
     issue = services.get_issue(_db(request), issue_id)
     if issue is None:
         raise HTTPException(status_code=404, detail="Issue not found")
+    return issue
+
+
+@router.patch("/issues/{issue_id}")
+def patch_issue(issue_id: int, payload: IssuePatch, request: Request):
+    changes = payload.model_dump(exclude_unset=True)
+    if not changes:
+        # Empty body {} -> 422 per spec.
+        raise HTTPException(status_code=422, detail="Empty patch body")
+    outcome, issue = services.patch_issue(_db(request), issue_id, changes)
+    if outcome == "not_found":
+        raise HTTPException(status_code=404, detail="Issue not found")
+    if outcome == "conflict":
+        raise HTTPException(status_code=409, detail="Issue is CLOSED")
+    if outcome == "invalid_assignee":
+        raise HTTPException(status_code=422, detail="Unknown assignee_id")
+    return issue
+
+
+@router.patch("/issues/{issue_id}/status")
+def change_status(issue_id: int, payload: StatusUpdate, request: Request):
+    outcome, issue = services.change_status(
+        _db(request), issue_id, payload.status
+    )
+    if outcome == "not_found":
+        raise HTTPException(status_code=404, detail="Issue not found")
+    if outcome == "conflict":
+        raise HTTPException(status_code=409, detail="Forbidden status transition")
     return issue

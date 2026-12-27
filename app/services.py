@@ -5,6 +5,15 @@ from datetime import datetime, timezone
 
 from .database import connect
 
+STATUSES = ("OPEN", "IN_PROGRESS", "CLOSED")
+
+# Allowed transitions. Same-state -> success without change (handled separately).
+_ALLOWED = {
+    "OPEN": {"IN_PROGRESS", "CLOSED"},
+    "IN_PROGRESS": {"CLOSED"},
+    "CLOSED": set(),
+}
+
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -17,6 +26,11 @@ def list_users(db_path: str) -> list[dict]:
         return [dict(r) for r in rows]
     finally:
         conn.close()
+
+
+def _user_exists(conn, user_id: int) -> bool:
+    row = conn.execute("SELECT 1 FROM users WHERE id = ?", (user_id,)).fetchone()
+    return row is not None
 
 
 def create_issue(db_path: str, data: dict) -> dict:
@@ -63,5 +77,77 @@ def get_issue(db_path: str, issue_id: int) -> dict | None:
             "SELECT * FROM issues WHERE id = ?", (issue_id,)
         ).fetchone()
         return dict(row) if row else None
+    finally:
+        conn.close()
+
+
+def patch_issue(db_path: str, issue_id: int, changes: dict) -> tuple[str, dict | None]:
+    """
+    Returns (outcome, issue_dict_or_None).
+    outcome in: "ok", "not_found", "conflict", "invalid_assignee"
+    `changes` contains ONLY explicitly passed fields (exclude_unset=True).
+    """
+    conn = connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT * FROM issues WHERE id = ?", (issue_id,)
+        ).fetchone()
+        if row is None:
+            return "not_found", None
+        if row["status"] == "CLOSED":
+            return "conflict", None
+
+        # Validate assignee if provided and not None.
+        if "assignee_id" in changes and changes["assignee_id"] is not None:
+            if not _user_exists(conn, changes["assignee_id"]):
+                return "invalid_assignee", None
+
+        if not changes:
+            return "ok", dict(row)
+
+        sets = []
+        params = []
+        for field in ("title", "description", "priority", "assignee_id"):
+            if field in changes:
+                sets.append(f"{field} = ?")
+                params.append(changes[field])
+        params.append(issue_id)
+        conn.execute(
+            f"UPDATE issues SET {', '.join(sets)} WHERE id = ?", params
+        )
+        conn.commit()
+        updated = conn.execute(
+            "SELECT * FROM issues WHERE id = ?", (issue_id,)
+        ).fetchone()
+        return "ok", dict(updated)
+    finally:
+        conn.close()
+
+
+def change_status(db_path: str, issue_id: int, new_status: str) -> tuple[str, dict | None]:
+    """
+    Returns (outcome, issue_dict_or_None).
+    outcome in: "ok", "not_found", "conflict".
+    """
+    conn = connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT * FROM issues WHERE id = ?", (issue_id,)
+        ).fetchone()
+        if row is None:
+            return "not_found", None
+        current = row["status"]
+        if new_status == current:
+            return "ok", dict(row)
+        if new_status not in _ALLOWED.get(current, set()):
+            return "conflict", None
+        conn.execute(
+            "UPDATE issues SET status = ? WHERE id = ?", (new_status, issue_id)
+        )
+        conn.commit()
+        updated = conn.execute(
+            "SELECT * FROM issues WHERE id = ?", (issue_id,)
+        ).fetchone()
+        return "ok", dict(updated)
     finally:
         conn.close()
