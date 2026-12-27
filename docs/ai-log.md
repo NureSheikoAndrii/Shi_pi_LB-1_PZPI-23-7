@@ -215,3 +215,40 @@ app/database.py, tests/test_issues.py. Не змінюй API, залежност
 
 **Обмеження:** чат-асистент без автоматичного вибору Skill; Skill і потрібні
 розділи docs/ передані в запит вручну. Зазначено як обмеження в звіті
+
+## Запис 5 — Зріз B (AI-патч через чат, Skill tracker-slice v0)
+
+**Запит:** «Використай Skill tracker-slice для зрізу B: PATCH /issues/{id}
+(title, description, priority, assignee_id; null-семантика; атомарність;
+422 на невідомі поля; 409 на CLOSED) та PATCH /issues/{id}/status
+(матриця 3x3, 409 на заборонений перехід) + тести T07-T10, T14.
+Контекст: docs/requirements.md (§PATCH-правила, §Матриця переходів статусів
+3x3, §Каталог помилок), docs/api-contract.md (§6, §7), SKILL.md,
+references/slices.md (Slice B). Дозволені файли: app/routes.py,
+app/services.py, app/schemas.py, tests/test_issues.py. Не змінюй API,
+залежності, docs/. Не додавай FR-08.»
+
+**Відповідь:** повний текст — у `docs/ai-responses/05-slice-b.md`.
+
+**Перевірка проти специфікації:**
+- PATCH allowed fields: title, description, priority, assignee_id — так
+- missing field -> unchanged — так (model_dump(exclude_unset=True))
+- assignee_id: null -> unassign — так
+- title/description/priority: null -> 422 — так (_forbid_null)
+- {} -> 422 — так (перевірка в routes: if not changes)
+- unknown field (status via PATCH) -> 422 — так (extra="forbid")
+- valid + invalid in one body -> 422, atomic — так
+- CLOSED -> 409 (і PATCH, і /status) — так
+- не існує -> 404 — так
+- status matrix 3x3 — так (_ALLOWED + same-state = 200)
+- assignee unknown -> 422 — так (invalid_assignee)
+
+**Прийнято:** усе.
+**Відхилено:** нічого.
+**Перевірене ризикове місце:** семантика null vs «поле відсутнє» — треба
+model_dump(exclude_unset=True); порожній {} треба перевіряти в routes;
+тест 404 на PATCH /issues/99999 має передавати валідне тіло (інакше валідація
+дає 422 раніше за перевірку існування).
+
+**Обмеження:** чат-асистент без автоматичного вибору Skill; SKILL.md і
+потрібні розділи docs/ передані в запит вручну.
