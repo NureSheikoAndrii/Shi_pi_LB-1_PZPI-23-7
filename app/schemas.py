@@ -3,7 +3,13 @@ from __future__ import annotations
 
 from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+def _strip_title(v: str) -> str:
+    if not isinstance(v, str):
+        raise ValueError("title must be a string")
+    return v.strip()
 
 
 class IssueCreate(BaseModel):
@@ -14,6 +20,12 @@ class IssueCreate(BaseModel):
     priority: Literal["low", "medium", "high"] = "medium"
     assignee_id: Optional[int] = None
 
+    @field_validator("title", mode="before")
+    @classmethod
+    def _title_trim(cls, v):
+        if isinstance(v, str):
+            return v.strip()
+        return v
 
 class IssueOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
