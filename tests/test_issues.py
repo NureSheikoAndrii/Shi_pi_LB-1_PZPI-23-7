@@ -239,3 +239,33 @@ def test_filter_and_intersection(client):
     r = client.get("/issues", params={"status": "CLOSED", "priority": "low"})
     assert r.status_code == 200
     assert r.json() == []
+
+# ============================================================
+# T13 — persistence after restart
+# ============================================================
+
+def test_persistence_after_restart(tmp_path):
+    """Create an issue, then build a new app on the same DB file."""
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    db = str(tmp_path / "persist.db")
+
+    app1 = create_app(db)
+    with TestClient(app1) as c1:
+        r = c1.post("/issues", json={"title": "Survives restart"})
+        assert r.status_code == 201
+        iid = r.json()["id"]
+
+    app2 = create_app(db)
+    with TestClient(app2) as c2:
+        r = c2.get(f"/issues/{iid}")
+        assert r.status_code == 200
+        assert r.json()["title"] == "Survives restart"
+
+        users = c2.get("/users").json()
+        assert users == [
+            {"id": 1, "name": "Agent A"},
+            {"id": 2, "name": "Agent B"},
+        ]
