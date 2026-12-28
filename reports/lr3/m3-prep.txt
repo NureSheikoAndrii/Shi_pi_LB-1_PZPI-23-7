@@ -1,0 +1,3 @@
+D:\ÿ»œ≤\Shi_pi_LB-1_PZPI-23-7\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+M3 check exception: OperationalError near "Brien": syntax error
