@@ -252,3 +252,37 @@ model_dump(exclude_unset=True); порожній {} треба перевіря�
 
 **Обмеження:** чат-асистент без автоматичного вибору Skill; SKILL.md і
 потрібні розділи docs/ передані в запит вручну
+
+## Запис 6 — Зріз C (AI-патч через чат, Skill tracker-slice v0)
+
+**Запит:** «Використай Skill tracker-slice для зрізу C: POST /issues/{id}/comments
+(author_id 1|2, text trim 1..1000, 422 на порожній/невідомий автор, 404 на
+невідому заявку, коментар на CLOSED дозволено) та GET /issues/{id}/comments
+(сортування created_at ASC, id ASC, 404) + тести T11, T12.
+Контекст: docs/requirements.md (§Модель даних Comment, §Сортування,
+§Каталог помилок), docs/api-contract.md (§8, §9), SKILL.md,
+references/slices.md (Slice C). Дозволені файли: app/routes.py,
+app/services.py, app/schemas.py, tests/test_comments.py.
+Не змінюй API, залежності, docs/. Не додавай FR-08.»
+
+**Відповідь:** повний текст — у `docs/ai-responses/06-slice-c.md`.
+
+**Перевірка проти специфікації:**
+- POST -> 201, body {author_id: 1|2, text: "..."} — так
+- text trimmed, 1..1000 — так (mode="before" + min_length=1)
+- empty/whitespace text -> 422 — так
+- unknown author_id -> 422 — так (_author_allowed)
+- unknown issue -> 404 — так
+- comment on CLOSED allowed (FR-06) — так (add_comment не перевіряє статус)
+- GET -> 200, ORDER BY created_at ASC, id ASC — так
+- unknown issue -> 404 — так
+
+**Прийнято:** усе.
+**Відхилено:** нічого.
+**Перевірене ризикове місце:** trim text через mode="before", щоб "   " -> ""
+-> 422; перевірка author_id у схемі (1|2), а не в сервісі; CommentCreate /
+CommentOut мають бути на верхньому рівні schemas.py, не вкладені в IssueOut
+(виправлено після ImportError).
+
+**Обмеження:** чат-асистент без автоматичного вибору Skill; SKILL.md і
+потрібні розділи docs/ передані в запит вручну.
