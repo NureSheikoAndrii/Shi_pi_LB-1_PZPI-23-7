@@ -96,7 +96,13 @@ def patch_issue(db_path: str, issue_id: int, changes: dict) -> tuple[str, dict |
             return "not_found", None
         if row["status"] == "CLOSED":
             return "conflict", None
-
+        # M2: mutation — write title BEFORE validating assignee
+        if "title" in changes:
+            conn.execute(
+                "UPDATE issues SET title = ? WHERE id = ?",
+                (changes["title"], issue_id),
+            )
+            conn.commit()
         # Validate assignee if provided and not None.
         if "assignee_id" in changes and changes["assignee_id"] is not None:
             if not _user_exists(conn, changes["assignee_id"]):
