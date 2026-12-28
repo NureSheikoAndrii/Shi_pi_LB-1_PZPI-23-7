@@ -118,8 +118,54 @@ Mutation score:
 | branches coverage | 98% (60 / 3) | 97% (62 / 4 partial) |
 | mutation score | 1/3 = 33.3% | 3/3 = 100% |
 | time (pytest -q) | ~1.86s | ~4.28s |
+
+## 11. Що додав AI, а що студент (T1 класифікація)
+
+| # | Test | Origin | Notes |
+|---|---|---|---|
+| 1 | test_get_comments_returns_empty_list | AI accepted | no changes |
+| 2 | test_get_comments_sorted_by_created_at_then_id | AI fixed | AI omitted author_id -> 422; added author_id=1 |
+| 3 | test_create_comment_text_over_1000_returns_422 | AI fixed | same: author_id missing |
+| 4 | test_create_issue_description_over_2000_returns_422 | AI accepted | no changes |
+| 5 | test_create_issue_invalid_priority_returns_422 | AI accepted | no changes |
+| 6 | test_create_issue_invalid_assignee_returns_422 | AI accepted | exposed real defect (500 -> 422 after fix) |
+| 7 | test_update_issue_title_over_120_returns_422 | AI accepted | no changes |
+| 8 | test_update_status_unknown_value_returns_422 | AI accepted | no changes |
+| 9 | test_transition_open_to_closed_returns_200 | AI accepted | no changes |
+| 10 | test_transition_in_progress_to_open_returns_409 | AI accepted | no changes |
+| 11 | test_get_issues_sorted_by_created_at_then_id | AI accepted (simplified) | removed paginated branch |
+| 12 | test_comment_issue_foreign_key_on_delete_restrict | AI fixed | AI used app.state.db_path (absent); rewrote with own TestClient + tmp_path |
+| 13 | test_title_preserves_apostrophe | STUDENT | needed to catch M3 |
+| 14 | test_patch_atomic_with_assignee | STUDENT | needed to catch M2 |
+| 15 | test_status_matrix_all_nine_pairs (9 cases) | STUDENT | explicit 9/9 status matrix |
+
+AI accepted: 8 tests (1,4,5,6,7,8,9,10,11 -> 9 actually)
+AI fixed: 3 tests (2,3,12)
+STUDENT own: 3 tests (13,14,15) = 1 + 1 + 9 parametrized cases
+
+### Example of a weak AI check and its correction
+
+Weak check: `test_get_comments_sorted_by_created_at_then_id` and
+`test_create_comment_text_over_1000_returns_422` — AI sent
+`{"text": "..."}` without `author_id`. The contract requires
+`author_id ∈ {1,2}`. The tests would have failed with 422 for the
+WRONG reason (missing author_id), not because of the property under
+test (sorting / text length). Correction: added `"author_id": 1` to
+the payload. This is a "test passes/fails for the wrong reason" defect.
+
+Second weak check: `get_database_path()` assumed `client.app.state.db_path`
+exists. It does not (conftest creates app but does not store the path
+on app.state). The FK test would have raised RuntimeError before
+reaching the assertion. Correction: rewrote the test with its own
+`TestClient(create_app(tmp_path/"fk.db"))`, no conftest change.
+
+Third weak check: `test_get_issues_sorted_by_created_at_then_id` had
+an unused paginated branch (`data["items"]`) — the app always returns
+a plain list. Simplified.
+
 ## Обмеження
 - Один розробник, один репозиторій
 - Мутації вибіркові (3), не повний mutation testing
 - Bandit precision оцінена на малій вибірці (5 claims), не є статистично значущою
 - AI не мав доступу до репозиторію, не запускав pytest/ruff
+
