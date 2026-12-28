@@ -177,6 +177,11 @@ Agentic tasks: 1 (fix M1 with tracker-slice v1).
 Within methodical budget (8-15 meaningful requests, up to 4 agentic).
 All checks (pytest, ruff, bandit) run locally by student.
 
+## 13. Traceability
+
+AC → T1 tests: see `docs/traceability-lr3.md`.
+Status matrix 9/9 explicitly covered by `test_status_matrix_all_nine_pairs`.
+
 ## Обмеження
 - Один розробник, один репозиторій
 - Мутації вибіркові (3), не повний mutation testing
