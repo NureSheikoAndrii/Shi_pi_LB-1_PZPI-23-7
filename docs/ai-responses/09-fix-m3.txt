@@ -1,0 +1,17 @@
+fix M3 — AI not used (manual fix).
+
+Per methodical guidelines: "Для M3 використання Skill — за вибором команди."
+Skill tracker-slice v1 was NOT applied to M3.
+
+Manual process:
+1. Symptom: POST /issues with title "O'Brien" -> sqlite3.OperationalError:
+   near "Brien": syntax error.
+2. Hypothesis: create_issue builds SQL via f-string.
+3. Patch: replace f-string INSERT with parameterized INSERT (as in lab02).
+4. Verification:
+   - pytest -q: 46 passed
+   - test_title_preserves_apostrophe: passed
+   - control check: 201, stored title "O'Brien"
+   - Bandit: 2 findings -> 1 finding (B608 in create_issue gone,
+     FP in patch_issue remains)
+5. Diff: commit 1017298.
