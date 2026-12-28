@@ -24,4 +24,5 @@ description: Implements bounded vertical slices (A-D) of the Mini Issue Tracker
 - Do NOT change docs/ or dependencies.
 - Do NOT add features outside LR1 scope (no FR-08, auth, delete, pagination, frontend).
 - Do NOT weaken tests.
+- Do NOT nest new Pydantic models inside existing ones; all schema classes must be at module top level.
 - Human decides whether to accept the change.
