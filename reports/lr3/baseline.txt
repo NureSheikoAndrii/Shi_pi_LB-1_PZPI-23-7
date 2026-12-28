@@ -19,3 +19,10 @@ Bandit R0:
   see reports/lr3/bandit-r0.json
   1 finding: B608 hardcoded_sql_expressions at app/services.py:116
   (False Positive: sets built from whitelist, values via ?)
+
+R0' after assignee fix:
+  commit: <встав хеш з r0-fixed-commit.txt>
+  T0 on R0': 23 passed
+  Coverage T0 on R0': lines 276 stmts / 7 miss; branches 62 / 3 partial -> 96%
+  Bandit R0': 1 finding (B608 FP, same as R0)
+  T1 on R0': 37 passed (T0 + 12 AI fixed + 2 own)
