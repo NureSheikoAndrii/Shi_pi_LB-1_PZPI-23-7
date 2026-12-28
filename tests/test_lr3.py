@@ -232,3 +232,40 @@ def test_patch_atomic_with_assignee(client):
     assert r.status_code == 422
     got = client.get(f"/issues/{iid}")
     assert got.json()["title"] == "Atomic"
+# ---------------------------------------------------------
+# OWN SCENARIO: all 9 status pairs (explicit 9/9)
+# ---------------------------------------------------------
+
+@pytest.mark.parametrize(
+    "from_status,to_status,expected",
+    [
+        ("OPEN", "OPEN", 200),
+        ("OPEN", "IN_PROGRESS", 200),
+        ("OPEN", "CLOSED", 200),
+        ("IN_PROGRESS", "OPEN", 409),
+        ("IN_PROGRESS", "IN_PROGRESS", 200),
+        ("IN_PROGRESS", "CLOSED", 200),
+        ("CLOSED", "OPEN", 409),
+        ("CLOSED", "IN_PROGRESS", 409),
+        ("CLOSED", "CLOSED", 200),
+    ],
+)
+def test_status_matrix_all_nine_pairs(client, from_status, to_status, expected):
+    """AC: status transition matrix 3x3 — all 9 pairs covered explicitly."""
+    iid = client.post("/issues", json={"title": "Matrix"}).json()["id"]
+    if from_status != "OPEN":
+        # OPEN -> IN_PROGRESS -> CLOSED is allowed; OPEN -> CLOSED direct allowed
+        r = client.patch(
+            f"/issues/{iid}/status", json={"status": from_status}
+        )
+        assert r.status_code == 200
+    r = client.patch(
+        f"/issues/{iid}/status", json={"status": to_status}
+    )
+    assert r.status_code == expected
+    # status after must match expectation
+    got = client.get(f"/issues/{iid}").json()["status"]
+    if expected == 200:
+        assert got == to_status
+    else:
+        assert got == from_status
