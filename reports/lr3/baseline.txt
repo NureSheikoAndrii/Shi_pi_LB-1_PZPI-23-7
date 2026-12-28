@@ -26,3 +26,5 @@ R0' after assignee fix:
   Coverage T0 on R0': lines 276 stmts / 7 miss; branches 62 / 3 partial -> 96%
   Bandit R0': 1 finding (B608 FP, same as R0)
   T1 on R0': 37 passed (T0 + 12 AI fixed + 2 own)
+R0': 6c0683b
+T1:  9457d88
