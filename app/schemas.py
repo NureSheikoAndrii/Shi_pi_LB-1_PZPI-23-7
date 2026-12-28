@@ -24,6 +24,13 @@ class IssueCreate(BaseModel):
             return v.strip()
         return v
 
+    @field_validator("assignee_id")
+    @classmethod
+    def _assignee_allowed(cls, v):
+        if v is not None and v not in (1, 2):
+            raise ValueError("assignee_id must be 1, 2 or null")
+        return v
+
 
 class IssuePatch(BaseModel):
     """PATCH /issues/{id}. Only allowed fields; null semantics enforced here."""
