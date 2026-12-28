@@ -1,0 +1,21 @@
+R0 commit: 05896290b2b85ae8c4dfef394c1f31bbce0e2283
+Python: 3.13.3
+pytest: 9.2.0
+coverage: 7.1.0
+bandit: 1.9.4
+ruff: 0.17.8
+
+T0 on R0:
+  passed: 23
+  warnings: 1 (StarletteDeprecationWarning httpx)
+  time: ~1.86s (pytest -q), 2.19s (with coverage)
+
+Coverage T0 (app/):
+  lines: 270 stmts, 4 miss -> 98%
+  branches: 60 branch, 3 partial -> 98%
+  total: 98%
+
+Bandit R0:
+  see reports/lr3/bandit-r0.json
+  1 finding: B608 hardcoded_sql_expressions at app/services.py:116
+  (False Positive: sets built from whitelist, values via ?)
