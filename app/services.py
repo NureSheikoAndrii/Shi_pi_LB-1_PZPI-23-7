@@ -11,7 +11,7 @@ STATUSES = ("OPEN", "IN_PROGRESS", "CLOSED")
 _ALLOWED = {
     "OPEN": {"IN_PROGRESS", "CLOSED"},
     "IN_PROGRESS": {"CLOSED"},
-    "CLOSED": {"OPEN", "IN_PROGRESS"},
+    "CLOSED": set(),
 }
 
 

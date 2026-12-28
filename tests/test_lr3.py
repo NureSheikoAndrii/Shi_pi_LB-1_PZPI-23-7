@@ -3,7 +3,6 @@ import sqlite3
 
 import pytest
 
-
 # ---------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------
@@ -179,6 +178,7 @@ def test_comment_issue_foreign_key_on_delete_restrict(tmp_path):
     FIXED: AI used client.app.state.db_path which does not exist;
     rewrote with own TestClient on tmp_path (no conftest change)."""
     from fastapi.testclient import TestClient
+
     from app.main import create_app
 
     db = str(tmp_path / "fk.db")
