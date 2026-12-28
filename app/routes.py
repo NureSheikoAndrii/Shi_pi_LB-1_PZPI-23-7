@@ -29,9 +29,17 @@ def create_issue(payload: IssueCreate, request: Request):
 
 
 @router.get("/issues")
-def list_issues(request: Request):
-    return services.list_issues(_db(request))
-
+def list_issues(
+    request: Request,
+    status: str | None = None,
+    priority: str | None = None,
+):
+    # Validate filter values against the allowed sets (422 on unknown).
+    if status is not None and status not in ("OPEN", "IN_PROGRESS", "CLOSED"):
+        raise HTTPException(status_code=422, detail="Invalid status filter")
+    if priority is not None and priority not in ("low", "medium", "high"):
+        raise HTTPException(status_code=422, detail="Invalid priority filter")
+    return services.list_issues_filtered(_db(request), status=status, priority=priority)
 
 @router.get("/issues/{issue_id}")
 def get_issue(issue_id: int, request: Request):

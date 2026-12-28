@@ -170,3 +170,72 @@ def test_patch_unknown_issue_404(client):
         client.patch("/issues/99999/status", json={"status": "CLOSED"}).status_code
         == 404
     )
+
+# ============================================================
+# Slice D — T04, T05, T06 (filters)
+# ============================================================
+
+def test_filter_by_status(client):
+    # create 3 issues in different statuses
+    a = client.post("/issues", json={"title": "Open one"}).json()["id"]
+    b = client.post("/issues", json={"title": "Progress one"}).json()["id"]
+    c = client.post("/issues", json={"title": "Closed one"}).json()["id"]
+    client.patch(f"/issues/{b}/status", json={"status": "IN_PROGRESS"})
+    client.patch(f"/issues/{c}/status", json={"status": "CLOSED"})
+
+    r = client.get("/issues", params={"status": "OPEN"})
+    assert r.status_code == 200
+    assert [i["id"] for i in r.json()] == [a]
+
+    r = client.get("/issues", params={"status": "IN_PROGRESS"})
+    assert [i["id"] for i in r.json()] == [b]
+
+    r = client.get("/issues", params={"status": "CLOSED"})
+    assert [i["id"] for i in r.json()] == [c]
+
+    # zero matches -> 200 []
+    r = client.get("/issues", params={"status": "CLOSED", "priority": "high"})
+    assert r.status_code == 200
+    assert r.json() == []
+
+
+def test_filter_by_priority_and_unknown_value(client):
+    a = client.post("/issues", json={"title": "Low", "priority": "low"}).json()["id"]
+    b = client.post("/issues", json={"title": "High", "priority": "high"}).json()["id"]
+    client.post("/issues", json={"title": "Med", "priority": "medium"})
+
+    r = client.get("/issues", params={"priority": "low"})
+    assert [i["id"] for i in r.json()] == [a]
+
+    r = client.get("/issues", params={"priority": "high"})
+    assert [i["id"] for i in r.json()] == [b]
+
+    # unknown priority -> 422
+    r = client.get("/issues", params={"priority": "urgent"})
+    assert r.status_code == 422
+
+    # unknown status -> 422
+    r = client.get("/issues", params={"status": "BOGUS"})
+    assert r.status_code == 422
+
+
+def test_filter_and_intersection(client):
+    # four combinations
+    i1 = client.post("/issues", json={"title": "O-M", "priority": "medium"}).json()["id"]
+    i2 = client.post("/issues", json={"title": "O-H", "priority": "high"}).json()["id"]
+    i3 = client.post("/issues", json={"title": "P-H", "priority": "high"}).json()["id"]
+    client.patch(f"/issues/{i3}/status", json={"status": "IN_PROGRESS"})
+
+    # status=OPEN & priority=high -> only i2
+    r = client.get("/issues", params={"status": "OPEN", "priority": "high"})
+    assert r.status_code == 200
+    assert [i["id"] for i in r.json()] == [i2]
+
+    # status=OPEN & priority=medium -> only i1
+    r = client.get("/issues", params={"status": "OPEN", "priority": "medium"})
+    assert [i["id"] for i in r.json()] == [i1]
+
+    # no match -> []
+    r = client.get("/issues", params={"status": "CLOSED", "priority": "low"})
+    assert r.status_code == 200
+    assert r.json() == []

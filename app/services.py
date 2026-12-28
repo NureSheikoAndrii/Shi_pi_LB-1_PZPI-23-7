@@ -200,3 +200,28 @@ def list_comments(db_path: str, issue_id: int) -> tuple[str, list[dict] | None]:
         return "ok", [dict(r) for r in rows]
     finally:
         conn.close()
+
+def matches_status(issue: dict, value: str | None) -> bool:
+    """Pure predicate. None -> do not filter; else exact match. No DB, no mutation."""
+    if value is None:
+        return True
+    return issue["status"] == value
+
+
+def matches_priority(issue: dict, value: str | None) -> bool:
+    """Pure predicate. None -> do not filter; else exact match. No DB, no mutation."""
+    if value is None:
+        return True
+    return issue["priority"] == value
+
+
+def list_issues_filtered(
+    db_path: str, status: str | None = None, priority: str | None = None
+) -> list[dict]:
+    """GET /issues with optional AND filters; ORDER BY created_at ASC, id ASC."""
+    issues = list_issues(db_path)
+    return [
+        i
+        for i in issues
+        if matches_status(i, status) and matches_priority(i, priority)
+    ]
