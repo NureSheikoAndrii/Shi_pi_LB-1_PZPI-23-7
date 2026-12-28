@@ -1,0 +1,25 @@
+M1 defect: CLOSED issue can be reopened via PATCH /issues/{id}/status.
+
+Symptom:
+  PATCH /issues/{id}/status {"status": "OPEN"} on a CLOSED issue
+  returns 200 with status OPEN (expected 409, status unchanged CLOSED).
+
+Failing test:
+  tests/test_issues.py::test_closed_cannot_reopen
+  assert r.status_code == 409 -> got 200
+
+AC (from lab01 spec):
+  Status matrix: CLOSED -> OPEN = forbidden (409).
+  Same-state CLOSED -> CLOSED = success without change (200).
+
+Hypothesis:
+  In app/services.py, _ALLOWED["CLOSED"] was changed from set() to
+  {"OPEN", "IN_PROGRESS"} (mutation M1). change_status() checks
+  `new_status not in _ALLOWED.get(current, set())` and returns "conflict"
+  only for disallowed transitions. With CLOSED -> OPEN now in _ALLOWED,
+  the check passes and UPDATE runs, returning 200.
+
+Fix:
+  Restore _ALLOWED["CLOSED"] = set() (per lab01 status matrix).
+
+Skill: tracker-slice v1, slice B, allowed file app/services.py only.
