@@ -28,3 +28,7 @@ R0' after assignee fix:
   T1 on R0': 37 passed (T0 + 12 AI fixed + 2 own)
 R0': 6c0683b
 T1:  9457d88
+Mutations (from R0'):
+  M1: <хеш m1-commit.txt>  (allow reopen CLOSED)
+  M2: <хеш m2-commit.txt>  (partial PATCH writes title before validation)
+  M3: <хеш m3-commit.txt>  (SQL f-string breaks apostrophe)
