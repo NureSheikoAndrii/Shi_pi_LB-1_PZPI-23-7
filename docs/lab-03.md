@@ -40,7 +40,7 @@ T0 (23 тести) не покривав:
   * вигадав client.app.state.db_path (FK-тест) → переписано на власний TestClient + tmp_path
   * зайва paginated-гілка в GET /issues → спрощено
 - Додано власні: test_title_preserves_apostrophe, test_patch_atomic_with_assignee
-- T1 = 37 тестів; ruff clean
+- T1 = 46 тестів (37 + 9 parametrized status matrix); ruff clean
 
 ## 3. Виявлений реальний дефект (не мутація)
 - POST /issues з assignee_id=999 → 500 IntegrityError (очікувалось 422)
@@ -55,7 +55,9 @@ T0 (23 тести) не покривав:
 | M1 allow reopen CLOSED | YES (1 failed, 22 passed) | YES (1 failed, 36 passed) | test_closed_cannot_reopen: 409→200 |
 | M2 partial PATCH | NO (23 passed) | YES (1 failed, 36 passed) | test_patch_atomic_with_assignee: title Changed |
 | M3 SQL f-string | NO (23 passed) | YES (1 failed, 36 passed) | test_title_preserves_apostrophe: OperationalError near "Brien" |
-
+Note: T1 now also includes test_status_matrix_all_nine_pairs (9 parametrized cases),
+covering all 9 status pairs explicitly. Mutation score unchanged (3/3): M1 is still
+detected by test_closed_cannot_reopen; the parametrized test is supplementary.
 Mutation score:
 - T0: 1/3 = 33.3%
 - T1: 3/3 = 100%
@@ -107,11 +109,11 @@ Mutation score:
 ## 10. Підсумкові метрики
 | Метрика | T0 | T1 |
 |---|---|---|
-| passed / collected | 23 / 23 | 37 / 37 |
+| passed / collected | 23 / 23 | 46 / 46 |
 | lines coverage | 98% (270 stmts, 4 miss) | 97% (276 stmts, 5 miss) |
 | branches coverage | 98% (60 / 3) | 97% (62 / 4 partial) |
 | mutation score | 1/3 = 33.3% | 3/3 = 100% |
-| time (pytest -q) | ~1.86s | ~3.57s |
+| time (pytest -q) | ~1.86s | ~4.28s |
 ## Обмеження
 - Один розробник, один репозиторій
 - Мутації вибіркові (3), не повний mutation testing
