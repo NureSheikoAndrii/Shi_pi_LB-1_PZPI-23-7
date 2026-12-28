@@ -1,0 +1,119 @@
+# Лабораторна робота 03 — Тестування, діагностика та виправлення дефектів
+
+## Мета
+Перевірити, які порушення контракту виявляють тести ЛР2, доповнити їх
+AI-пропозиціями та власними сценаріями, виміряти результат. Для двох
+дефектів довести причину й перевірити виправлення. Для одного з них
+застосувати Skill tracker-slice v1.
+
+## Базові версії
+- R0 = 0589629 (lab02-implemented)
+- R0' = 6c0683b (виправлення assignee_id у POST /issues)
+- T0 = 23 тести (lab02)
+- T_AI = reports/lr3/t-ai-draft.txt (12 AI-тестів, перша відповідь)
+- T1 = 37 тестів (T0 + 12 AI fixed + 2 own) = коміт 9457d88
+- M1 = 7893fce (allow reopen CLOSED)
+- M2 = 51dd0c5 (partial PATCH writes title before assignee validation)
+- M3 = 6a6be9d (SQL f-string breaks apostrophe)
+- fix M1 = c023fa4 (restore _ALLOWED[CLOSED] = set(), tracker-slice v1)
+- fix M3 = 1017298 (parameterized INSERT)
+
+## 1. Аудит прогалин
+T0 (23 тести) не покривав:
+- GET /issues/{id}/comments порожній список
+- сортування коментарів
+- text > 1000 → 422
+- description > 2000 → 422
+- невалідний priority при POST → 422
+- assignee_id не в {1,2} при POST → 422
+- title > 120 при PATCH → 422
+- невідомий status → 422
+- OPEN→CLOSED напряму
+- IN_PROGRESS→OPEN → 409
+- сортування заявок
+- FK ON DELETE RESTRICT
+
+## 2. AI-генерація (T_AI → T1)
+- T_AI: 12 тестів у reports/lr3/t-ai-draft.txt
+- AI помилився:
+  * не передав author_id у коментарях (2 тести) → виправлено
+  * вигадав client.app.state.db_path (FK-тест) → переписано на власний TestClient + tmp_path
+  * зайва paginated-гілка в GET /issues → спрощено
+- Додано власні: test_title_preserves_apostrophe, test_patch_atomic_with_assignee
+- T1 = 37 тестів; ruff clean
+
+## 3. Виявлений реальний дефект (не мутація)
+- POST /issues з assignee_id=999 → 500 IntegrityError (очікувалось 422)
+- AC-ISS-03 (assignee_id ∈ {1,2,null})
+- Причина: IssueCreate не мав валідатора assignee_id
+- Виправлено: @field_validator("assignee_id") у IssueCreate (коміт 6c0683b = R0')
+- Доказ: reports/lr3/defect-assignee-fail.txt (падіння), test_create_issue_invalid_assignee_returns_422 (проходить на R0')
+
+## 4. Мутаційна матриця
+| Мутація | T0 виявив? | T1 виявив? | Доказ |
+|---|---|---|---|
+| M1 allow reopen CLOSED | YES (1 failed, 22 passed) | YES (1 failed, 36 passed) | test_closed_cannot_reopen: 409→200 |
+| M2 partial PATCH | NO (23 passed) | YES (1 failed, 36 passed) | test_patch_atomic_with_assignee: title Changed |
+| M3 SQL f-string | NO (23 passed) | YES (1 failed, 36 passed) | test_title_preserves_apostrophe: OperationalError near "Brien" |
+
+Mutation score:
+- T0: 1/3 = 33.3%
+- T1: 3/3 = 100%
+
+## 5. Картка дефекту M1
+- Симптом: CLOSED → OPEN через PATCH /issues/{id}/status повертає 200 (мало 409)
+- AC: матриця переходів, CLOSED→OPEN = 409
+- Гіпотеза: _ALLOWED["CLOSED"] = {"OPEN","IN_PROGRESS"}
+- AI (tracker-slice v1, slice B): запропонував {"CLOSED"} — відхилено студентом (same-state обробляється окремою гілкою `if new_status == current`)
+- Патч: _ALLOWED["CLOSED"] = set()
+- До патча: T10 падає (200 замість 409)
+- Після патча: T10 проходить, 37 passed, ruff clean; verify: 409, CLOSED
+- Skill: tracker-slice v1, slice B, allowed file app/services.py only
+- Режим: chat (окремий чат), студент застосував патч і запустив перевірки
+- Diff: коміт c023fa4
+
+## 6. Картка дефекту M3
+- Симптом: POST /issues з title "O'Brien" → OperationalError near "Brien"
+- AC: title з апострофом зберігається й читається точно
+- Гіпотеза: create_issue збирає SQL через f-string
+- Патч: параметризований INSERT (як у lab02)
+- До патча: test_title_preserves_apostrophe падає
+- Після патча: 37 passed; verify: 201, stored title "O'Brien"
+- Bandit до: 2 findings (B608 at create_issue:46 — справжня, B608 at patch_issue:114 — FP)
+- Bandit після: 1 finding (тільки FP)
+- Diff: коміт 1017298
+
+## 7. M2 (без виправлення)
+- Симптом: PATCH {"title":"Changed","assignee_id":999} → 422, але title стає "Changed"
+- AC: атомарність PATCH
+- Причина: title записується до валідації assignee_id
+- T0 не виявив (test_patch_atomic з priority="bogus" ловиться Pydantic до сервісу)
+- T1 виявив (test_patch_atomic_with_assignee)
+- Виправлення не застосовано (методичка: достатньо виявити й пояснити)
+- Як гарантувати атомарність: валідація всіх полів до UPDATE + один commit
+
+## 8. Bandit
+- R0: 1 finding B608 at services.py:116 — FP (sets з білого списку, значення через ?)
+- R0': те саме
+- M3: 2 findings — новий B608 at create_issue:46 (справжня) + FP at patch_issue:114
+- fix M3: 1 finding (тільки FP)
+- ruff: clean на фінальній версії
+
+## 9. Реєстр висновків
+Див. reports/lr3/claims-registry.md
+- AI precision: 20% (1 TP / 5)
+- Bandit precision: 40% (2 TP / 5)
+
+## 10. Підсумкові метрики
+| Метрика | T0 | T1 |
+|---|---|---|
+| passed / collected | 23 / 23 | 37 / 37 |
+| lines coverage | 98% (270 stmts, 4 miss) | 97% (276 stmts, 5 miss) |
+| branches coverage | 98% (60 / 3) | 97% (62 / 4 partial) |
+| mutation score | 1/3 = 33.3% | 3/3 = 100% |
+| time (pytest -q) | ~1.86s | ~3.57s |
+## Обмеження
+- Один розробник, один репозиторій
+- Мутації вибіркові (3), не повний mutation testing
+- Bandit precision оцінена на малій вибірці (5 claims), не є статистично значущою
+- AI не мав доступу до репозиторію, не запускав pytest/ruff
