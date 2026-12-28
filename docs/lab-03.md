@@ -163,6 +163,20 @@ Third weak check: `test_get_issues_sorted_by_created_at_then_id` had
 an unused paginated branch (`data["items"]`) — the app always returns
 a plain list. Simplified.
 
+## 12. AI-бюджет
+
+| # | Request | Mode | Purpose |
+|---|---|---|---|
+| 1 | T_AI generation | chat (separate) | 12 pytest tests for gaps |
+| 2 | fix M1 | chat + tracker-slice v1, slice B | minimal fix for CLOSED->OPEN |
+| 3 | fix M3 | none (manual) | parameterized INSERT |
+| 4 | Bandit review | scanner (not AI) | static analysis |
+
+Total AI requests: 2 (T_AI, fix M1) + 1 optional (fix M3 not used).
+Agentic tasks: 1 (fix M1 with tracker-slice v1).
+Within methodical budget (8-15 meaningful requests, up to 4 agentic).
+All checks (pytest, ruff, bandit) run locally by student.
+
 ## Обмеження
 - Один розробник, один репозиторій
 - Мутації вибіркові (3), не повний mutation testing
