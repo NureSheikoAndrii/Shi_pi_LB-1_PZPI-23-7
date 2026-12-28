@@ -36,17 +36,19 @@ def _user_exists(conn, user_id: int) -> bool:
 def create_issue(db_path: str, data: dict) -> dict:
     conn = connect(db_path)
     try:
-        # M3: mutation — SQL built via f-string (breaks apostrophe, triggers Bandit B608)
-        title = data["title"]
-        description = data.get("description", "")
-        priority = data.get("priority", "medium")
-        assignee = data.get("assignee_id")
-        assignee_sql = "NULL" if assignee is None else str(assignee)
         cur = conn.execute(
-            f"INSERT INTO issues (title, description, status, priority, "
-            f"assignee_id, created_at) VALUES "
-            f"('{title}', '{description}', 'OPEN', '{priority}', "
-            f"{assignee_sql}, '{utc_now()}')"
+            """
+            INSERT INTO issues (title, description, status, priority,
+                                assignee_id, created_at)
+            VALUES (?, ?, 'OPEN', ?, ?, ?)
+            """,
+            (
+                data["title"],
+                data.get("description", ""),
+                data.get("priority", "medium"),
+                data.get("assignee_id"),
+                utc_now(),
+            ),
         )
         conn.commit()
         row = conn.execute(
