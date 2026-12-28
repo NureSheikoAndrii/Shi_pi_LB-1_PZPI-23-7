@@ -317,3 +317,49 @@ docs/api-contract.md (§4), SKILL.md, references/slices.md (Slice D).
 **Обмеження:** чат-асистент без автоматичного вибору Skill; SKILL.md і
 потрібні розділи docs/ передані в запит вручну. Мікроексперимент послідовний
 (один розробник) — зазначено як обмеження.
+---
+
+## Запис 8 — T_AI (генерація тестів для прогалин ЛР2)
+
+- Дата: 2026-12-28
+- Мета: отримати pytest-тести для прогалин T0 (коментарі, валідація, сортування, FK).
+- Промпт: контракт ЛР1 + список прогалин + фікстура client(tmp_path); дозволено лише новий файл тестів.
+- Відповідь: 12 тестів у `reports/lr3/t-ai-draft.txt` (479 рядків, збережено до запуску).
+- Рішення студента:
+  * 2 тести виправлено: AI не передав `author_id` у коментарях → 422 замість 201; додано `"author_id": 1`.
+  * 1 тест виправлено: AI вигадав `client.app.state.db_path` → переписано на власний `TestClient` + `tmp_path` (без зміни conftest).
+  * 1 тест спрощено: зайва paginated-гілка `data["items"]` (app завжди повертає list).
+  * 8 тестів прийнято без змін.
+- Додано власні: `test_title_preserves_apostrophe`, `test_patch_atomic_with_assignee`.
+- T1 = 37 тестів; ruff clean; 97% lines/branches.
+- Повна відповідь: `reports/lr3/t-ai-draft.txt`.
+
+## Запис 9 — fix M1 (tracker-slice v1, slice B)
+
+- Дата: 2026-12-28
+- Режим: chat (окремий чат), Skill `tracker-slice` v1, slice B.
+- Дозволені файли: `app/services.py` (тільки реалізація).
+- Вхід: невдалий T10 (`test_closed_cannot_reopen`: 409→200), гіпотеза `_ALLOWED["CLOSED"] = {"OPEN","IN_PROGRESS"}`.
+- Відповідь AI: запропонував `"CLOSED": {"CLOSED"}`. AI не бачив `change_status()`, не знав, що same-state обробляється окремою гілкою `if new_status == current: return "ok", dict(row)`. AI не мав доступу до репо → pytest/ruff NOT RUN.
+- Рішення студента: **відхилено** `{"CLOSED"}` (семантично неправильно: `_ALLOWED` описує переходи між РІЗНИМИ станами). Застосовано `"CLOSED": set()` (як у ЛР2).
+- Перевірка: 37 passed, ruff clean, verify 409 / CLOSED.
+- Diff: коміт `c023fa4`.
+- Повний журнал: `reports/lr3/ai-log-fix-m1.md`.
+
+## Запис 10 — fix M3 (без Skill)
+
+- Дата: 2026-12-28
+- Режим: ручне виправлення (Skill не використовувався — за вибором команди).
+- Симптом: `POST /issues` з `"O'Brien"` → `sqlite3.OperationalError: near "Brien": syntax error`.
+- Гіпотеза: `create_issue` збирає SQL через f-string.
+- Патч: параметризований `INSERT` (як у ЛР2).
+- Перевірка: 37 passed; verify 201, stored title `"O'Brien"`; Bandit 2→1 findings (B608 у create_issue зник, FP у patch_issue залишився).
+- Diff: коміт `1017298`.
+
+## Запис 11 — Bandit (сканер)
+
+- R0: 1 finding B608 at `app/services.py:116` — False Positive (sets з білого списку, значення через `?`).
+- R0': те саме (FP).
+- M3: 2 findings — B608 at `create_issue:46` (справжня ін'єкція) + B608 at `patch_issue:114` (FP).
+- fix M3: 1 finding (тільки FP).
+- Реєстр: `reports/lr3/claims-registry.md`.
