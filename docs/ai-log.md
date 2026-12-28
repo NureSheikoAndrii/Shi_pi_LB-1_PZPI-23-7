@@ -286,3 +286,34 @@ CommentOut мають бути на верхньому рівні schemas.py, н
 
 **Обмеження:** чат-асистент без автоматичного вибору Skill; SKILL.md і
 потрібні розділи docs/ передані в запит вручну.
+
+## Запис 7 — Зріз D (AI-патч через чат, Skill tracker-slice v0)
+
+**Запит:** «Використай Skill tracker-slice для зрізу D: GET /issues?status&priority
+(AND-семантика, порожній результат -> 200 [], невідоме значення -> 422),
+чисті предикати matches_status(issue, value) і matches_priority(issue, value)
+(value=None -> True, інакше точна рівність; без БД і без мутацій) +
+тести T04, T05, T06.
+Контекст: docs/requirements.md (§Сортування, §Каталог помилок),
+docs/api-contract.md (§4), SKILL.md, references/slices.md (Slice D).
+Дозволені файли: app/services.py, app/routes.py, tests/test_issues.py.
+Не змінюй API, залежності, docs/. Не додавай FR-08.»
+
+**Відповідь:** повний текст — у `docs/ai-responses/07-slice-d.md`.
+
+**Перевірка проти специфікації:**
+- status only: exact match; 0 matches -> 200 [] — так
+- priority only: exact match; unknown value -> 422 — так
+- both filters: AND (intersection), not union — так
+- pure functions matches_status / matches_priority: value=None -> True;
+  else exact equality; no DB access, no mutation — так
+
+**Прийнято:** усе.
+**Відхилено:** нічого.
+**Перевірене ризикове місце:** валідація невідомих значень фільтрів (422)
+у routes, а не в сервісі; фільтрація в Python (дозволено методичкою для
+малого набору даних).
+
+**Обмеження:** чат-асистент без автоматичного вибору Skill; SKILL.md і
+потрібні розділи docs/ передані в запит вручну. Мікроексперимент послідовний
+(один розробник) — зазначено як обмеження.
