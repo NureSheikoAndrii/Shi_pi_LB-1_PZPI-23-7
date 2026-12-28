@@ -100,6 +100,10 @@ Mutation score:
 - M3: 2 findings — новий B608 at create_issue:46 (справжня) + FP at patch_issue:114
 - fix M3: 1 finding (тільки FP)
 - ruff: clean на фінальній версії
+### R0 vs R0'
+- R0 (`0589629`): 1 finding — B608 at `app/services.py:116` (patch_issue), FP.
+- R0' (`6c0683b`): 1 finding — B608 at `app/services.py:116` (same FP).
+  The assignee_id validator added in R0' (schemas.py) is not flagged by Bandit.
 
 ## 9. Реєстр висновків
 Див. reports/lr3/claims-registry.md
