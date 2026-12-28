@@ -1,0 +1,3 @@
+task,executor,ai_or_no_ai,skill_active,time_min,first_test_result,edits,tool_model
+matches_status,me,no_AI,N/A,3,pass,0,N/A
+matches_priority,me,AI,yes,2,pass,0,ChatGPT-4o
