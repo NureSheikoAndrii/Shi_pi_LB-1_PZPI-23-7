@@ -4,7 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, HTTPException, Request
 
 from . import services
-from .schemas import IssueCreate, IssuePatch, StatusUpdate
+from .schemas import CommentCreate, IssueCreate, IssuePatch, StatusUpdate
 
 router = APIRouter()
 
@@ -67,3 +67,20 @@ def change_status(issue_id: int, payload: StatusUpdate, request: Request):
     if outcome == "conflict":
         raise HTTPException(status_code=409, detail="Forbidden status transition")
     return issue
+
+@router.post("/issues/{issue_id}/comments", status_code=201)
+def add_comment(issue_id: int, payload: CommentCreate, request: Request):
+    outcome, comment = services.add_comment(
+        _db(request), issue_id, payload.author_id, payload.text
+    )
+    if outcome == "not_found":
+        raise HTTPException(status_code=404, detail="Issue not found")
+    return comment
+
+
+@router.get("/issues/{issue_id}/comments")
+def list_comments(issue_id: int, request: Request):
+    outcome, comments = services.list_comments(_db(request), issue_id)
+    if outcome == "not_found":
+        raise HTTPException(status_code=404, detail="Issue not found")
+    return comments

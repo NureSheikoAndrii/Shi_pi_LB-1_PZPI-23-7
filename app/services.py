@@ -151,3 +151,52 @@ def change_status(db_path: str, issue_id: int, new_status: str) -> tuple[str, di
         return "ok", dict(updated)
     finally:
         conn.close()
+
+def add_comment(db_path: str, issue_id: int, author_id: int, text: str) -> tuple[str, dict | None]:
+    """
+    Returns (outcome, comment_dict_or_None).
+    outcome in: "ok", "not_found".
+    """
+    conn = connect(db_path)
+    try:
+        issue = conn.execute(
+            "SELECT id FROM issues WHERE id = ?", (issue_id,)
+        ).fetchone()
+        if issue is None:
+            return "not_found", None
+        cur = conn.execute(
+            """
+            INSERT INTO comments (issue_id, author_id, text, created_at)
+            VALUES (?, ?, ?, ?)
+            """,
+            (issue_id, author_id, text, utc_now()),
+        )
+        conn.commit()
+        row = conn.execute(
+            "SELECT * FROM comments WHERE id = ?", (cur.lastrowid,)
+        ).fetchone()
+        return "ok", dict(row)
+    finally:
+        conn.close()
+
+
+def list_comments(db_path: str, issue_id: int) -> tuple[str, list[dict] | None]:
+    """
+    Returns (outcome, comments_list_or_None).
+    outcome in: "ok", "not_found".
+    """
+    conn = connect(db_path)
+    try:
+        issue = conn.execute(
+            "SELECT id FROM issues WHERE id = ?", (issue_id,)
+        ).fetchone()
+        if issue is None:
+            return "not_found", None
+        rows = conn.execute(
+            "SELECT * FROM comments WHERE issue_id = ? "
+            "ORDER BY created_at ASC, id ASC",
+            (issue_id,),
+        ).fetchall()
+        return "ok", [dict(r) for r in rows]
+    finally:
+        conn.close()
