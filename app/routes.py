@@ -96,7 +96,11 @@ def list_comments(issue_id: int, request: Request):
 
 @router.post("/issues/{issue_id}/triage")
 def triage_issue(issue_id: int, request: Request):
-    from .triage.service import triage_issue as _triage
+    algorithm = getattr(request.app.state, "algorithm", "base")
+    if algorithm == "agent":
+        from .triage.agent_service import triage_agent as _triage
+    else:
+        from .triage.service import triage_issue as _triage
 
     provider = getattr(request.app.state, "provider", None)
     mode = getattr(request.app.state, "provider_mode", "disabled")
