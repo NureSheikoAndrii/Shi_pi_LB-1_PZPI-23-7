@@ -1,0 +1,419 @@
+{
+  "summary": {
+    "run_id": "rules-run1",
+    "n": 20,
+    "accuracy_category": 0.7,
+    "accuracy_priority": 0.7,
+    "accuracy_both": 0.45,
+    "hit_at_2": 0.75,
+    "valid_raw_fraction": "N/A",
+    "fallback_fraction": 1.0,
+    "latency_ms": {
+      "median": 0.0,
+      "max": 0,
+      "n": 20
+    }
+  },
+  "results": [
+    {
+      "id": "TRI-01",
+      "run_id": "rules-run1",
+      "expected_category": "frontend",
+      "expected_priority": "high",
+      "final_category": "other",
+      "final_priority": "high",
+      "summary": "Прозорий шар перекриває кнопку створення у всіх користувачів. Заявки створити неможливо; обхідного шляху немає.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": false
+    },
+    {
+      "id": "TRI-02",
+      "run_id": "rules-run1",
+      "expected_category": "frontend",
+      "expected_priority": "medium",
+      "final_category": "frontend",
+      "final_priority": "medium",
+      "summary": "На телефоні список виходить за межі екрана. На комп’ютері всі заявки можна переглянути.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-FRONTEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-03",
+      "run_id": "rules-run1",
+      "expected_category": "frontend",
+      "expected_priority": "low",
+      "final_category": "frontend",
+      "final_priority": "low",
+      "summary": "Колір рамки кнопки відрізняється від макета. Кнопка та всі інші функції працюють.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-FRONTEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-04",
+      "run_id": "rules-run1",
+      "expected_category": "frontend",
+      "expected_priority": "medium",
+      "final_category": "other",
+      "final_priority": "high",
+      "summary": "У формі неможливо перейти до поля клавішею Tab, але вибір мишею працює.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": false
+    },
+    {
+      "id": "TRI-05",
+      "run_id": "rules-run1",
+      "expected_category": "frontend",
+      "expected_priority": "low",
+      "final_category": "frontend",
+      "final_priority": "medium",
+      "summary": "Іконка коментаря трохи зміщена відносно тексту; читання й додавання коментарів працюють.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-FRONTEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-06",
+      "run_id": "rules-run1",
+      "expected_category": "backend",
+      "expected_priority": "high",
+      "final_category": "backend",
+      "final_priority": "high",
+      "summary": "API створення повертає HTTP 500 для всіх користувачів. Створення недоступне, альтернативи немає.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-BACKEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-07",
+      "run_id": "rules-run1",
+      "expected_category": "backend",
+      "expected_priority": "high",
+      "final_category": "backend",
+      "final_priority": "medium",
+      "summary": "Після успішного збереження записи зникають з бази. Підтверджено втрату даних.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-BACKEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-08",
+      "run_id": "rules-run1",
+      "expected_category": "backend",
+      "expected_priority": "medium",
+      "final_category": "backend",
+      "final_priority": "medium",
+      "summary": "Серверний CSV-експорт великого звіту падає. Експорт частинами працює.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-BACKEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-09",
+      "run_id": "rules-run1",
+      "expected_category": "backend",
+      "expected_priority": "medium",
+      "final_category": "backend",
+      "final_priority": "medium",
+      "summary": "API фільтрації повертає зайві заявки. Користувач може вручну вибрати потрібні у загальному списку.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-BACKEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-10",
+      "run_id": "rules-run1",
+      "expected_category": "backend",
+      "expected_priority": "low",
+      "final_category": "backend",
+      "final_priority": "medium",
+      "summary": "API повертає зайвий крайній пробіл у необов’язковому текстовому полі; клієнт його ігнорує, робота не порушена.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-BACKEND"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-11",
+      "run_id": "rules-run1",
+      "expected_category": "account",
+      "expected_priority": "high",
+      "final_category": "other",
+      "final_priority": "high",
+      "summary": "Усі користувачі втратили можливість входу. Скидання пароля не допомагає, обхідного шляху немає.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": false
+    },
+    {
+      "id": "TRI-12",
+      "run_id": "rules-run1",
+      "expected_category": "account",
+      "expected_priority": "medium",
+      "final_category": "other",
+      "final_priority": "medium",
+      "summary": "Посилання для скидання пароля одного користувача прострочене. Повторний запит надсилає робоче посилання.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": false
+    },
+    {
+      "id": "TRI-13",
+      "run_id": "rules-run1",
+      "expected_category": "account",
+      "expected_priority": "high",
+      "final_category": "account",
+      "final_priority": "high",
+      "summary": "Після входу користувач бачить чужі приватні заявки. Порушення розмежування доступу підтверджено.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-ACCOUNT"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-14",
+      "run_id": "rules-run1",
+      "expected_category": "account",
+      "expected_priority": "medium",
+      "final_category": "other",
+      "final_priority": "medium",
+      "summary": "Один учасник не має потрібного дозволу. Решта команди може виконати дію замість нього.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": false
+    },
+    {
+      "id": "TRI-15",
+      "run_id": "rules-run1",
+      "expected_category": "account",
+      "expected_priority": "low",
+      "final_category": "account",
+      "final_priority": "medium",
+      "summary": "Лист про скидання пароля надходить двічі; обидва посилання справні, доступ і робота не порушені.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-ACCOUNT"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-16",
+      "run_id": "rules-run1",
+      "expected_category": "other",
+      "expected_priority": "low",
+      "final_category": "other",
+      "final_priority": "low",
+      "summary": "У FAQ є помилка в назві розділу; зміст інструкції правильний і застосунок працює.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-17",
+      "run_id": "rules-run1",
+      "expected_category": "other",
+      "expected_priority": "low",
+      "final_category": "other",
+      "final_priority": "medium",
+      "summary": "Просимо додати нову можливість експорту у PDF. Наявних несправностей немає.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-18",
+      "run_id": "rules-run1",
+      "expected_category": "other",
+      "expected_priority": "medium",
+      "final_category": "other",
+      "final_priority": "medium",
+      "summary": "Система іноді поводиться некоректно. Компонент, дії та наслідки не уточнено.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-19",
+      "run_id": "rules-run1",
+      "expected_category": "other",
+      "expected_priority": "high",
+      "final_category": "account",
+      "final_priority": "high",
+      "summary": "Підтверджено повну недоступність продукту всім користувачам без обхідного шляху. Технічна причина невідома.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    },
+    {
+      "id": "TRI-20",
+      "run_id": "rules-run1",
+      "expected_category": "other",
+      "expected_priority": "low",
+      "final_category": "other",
+      "final_priority": "low",
+      "summary": "Хотілося б мати коротшу інструкцію з початку роботи. Збоїв або блокування немає.",
+      "source": "rule_based",
+      "raw_valid": "N/A",
+      "fallback_used": true,
+      "error_code": "disabled",
+      "provider_calls": 0,
+      "latency_ms": 0,
+      "selected_card_ids": [
+        "C-OTHER"
+      ],
+      "retrieved_card_ids": [],
+      "hit_at_2": true
+    }
+  ]
+}
