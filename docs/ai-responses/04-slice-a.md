@@ -120,7 +120,7 @@ def get_issue(db_path: str, issue_id: int) -> dict | None:
     finally:
         conn.close()
 ---
-## app/routes.py
+## app/routes.pys.py`
 ---
 
 """HTTP layer: converts service results to HTTP responses."""
