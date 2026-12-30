@@ -40,7 +40,10 @@ def list_issues_filtered(
         if matches_status(i, status) and matches_priority(i, priority)
     ]
 
+---
 app/routes.py (змінено GET /issues)
+---
+
 @router.get("/issues")
 def list_issues(
     request: Request,
@@ -53,7 +56,10 @@ def list_issues(
         raise HTTPException(status_code=422, detail="Invalid priority filter")
     return services.list_issues_filtered(_db(request), status=status, priority=priority)
 
+---
 tests/test_issues.py (додано в кінець)
+---
+
 # ============================================================
 # Slice D — T04, T05, T06 (filters)
 # ============================================================
@@ -115,9 +121,10 @@ def test_filter_and_intersection(client):
     assert r.status_code == 200
     assert r.json() == []
 
-
-Перевірка (вивід)
+---
+Перевірка
 $ python -m pytest -q
+---
 ......................                                                   [100%]
 22 passed, 1 warning in 1.76s
 
