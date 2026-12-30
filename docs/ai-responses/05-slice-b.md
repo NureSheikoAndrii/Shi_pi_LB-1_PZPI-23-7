@@ -84,7 +84,9 @@ class IssueOut(BaseModel):
     assignee_id: Optional[int]
     created_at: str
 
+---
 app/services.py
+---
 
 """Business rules: status matrix, PATCH semantics, filters. Filled in slices."""
 from __future__ import annotations
@@ -229,7 +231,9 @@ def change_status(db_path: str, issue_id: int, new_status: str) -> tuple[str, di
     finally:
         conn.close()
 
+---
 app/routes.py
+---
 
 """HTTP layer: converts service results to HTTP responses."""
 from __future__ import annotations
@@ -298,7 +302,9 @@ def change_status(issue_id: int, payload: StatusUpdate, request: Request):
         raise HTTPException(status_code=409, detail="Forbidden status transition")
     return issue
 
+---
 tests/test_issues.py
+---
 
 # --- T07: partial PATCH; null for title/priority forbidden ---
 def test_patch_partial_and_null_rules(client):
@@ -403,8 +409,9 @@ def test_patch_unknown_issue_404(client):
         == 404
     )
 
-
+---
 $ python -m pytest -q
+---
 .................                                                        [100%]
 17 passed, 1 warning in 1.19s
 
