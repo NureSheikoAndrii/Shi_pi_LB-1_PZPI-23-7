@@ -1,11 +1,11 @@
 {
   "summary": {
-    "run_id": "rules-run1",
+    "run_id": "rules-run2",
     "n": 20,
-    "accuracy_category": 0.7,
-    "accuracy_priority": 0.7,
-    "accuracy_both": 0.45,
-    "hit_at_2": 0.75,
+    "accuracy_category": 0.95,
+    "accuracy_priority": 0.9,
+    "accuracy_both": 0.85,
+    "hit_at_2": 0.95,
     "valid_raw_fraction": "N/A",
     "fallback_fraction": 1.0,
     "latency_ms": {
@@ -17,10 +17,10 @@
   "results": [
     {
       "id": "TRI-01",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "frontend",
       "expected_priority": "high",
-      "final_category": "other",
+      "final_category": "frontend",
       "final_priority": "high",
       "summary": "Прозорий шар перекриває кнопку створення у всіх користувачів. Заявки створити неможливо; обхідного шляху немає.",
       "source": "rule_based",
@@ -30,14 +30,15 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-OTHER"
+        "C-FRONTEND",
+        "C-ACCOUNT"
       ],
       "retrieved_card_ids": [],
-      "hit_at_2": false
+      "hit_at_2": true
     },
     {
       "id": "TRI-02",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "frontend",
       "expected_priority": "medium",
       "final_category": "frontend",
@@ -57,7 +58,7 @@
     },
     {
       "id": "TRI-03",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "frontend",
       "expected_priority": "low",
       "final_category": "frontend",
@@ -77,10 +78,10 @@
     },
     {
       "id": "TRI-04",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "frontend",
       "expected_priority": "medium",
-      "final_category": "other",
+      "final_category": "frontend",
       "final_priority": "high",
       "summary": "У формі неможливо перейти до поля клавішею Tab, але вибір мишею працює.",
       "source": "rule_based",
@@ -90,18 +91,18 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-OTHER"
+        "C-FRONTEND"
       ],
       "retrieved_card_ids": [],
-      "hit_at_2": false
+      "hit_at_2": true
     },
     {
       "id": "TRI-05",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "frontend",
       "expected_priority": "low",
       "final_category": "frontend",
-      "final_priority": "medium",
+      "final_priority": "low",
       "summary": "Іконка коментаря трохи зміщена відносно тексту; читання й додавання коментарів працюють.",
       "source": "rule_based",
       "raw_valid": "N/A",
@@ -117,7 +118,7 @@
     },
     {
       "id": "TRI-06",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "backend",
       "expected_priority": "high",
       "final_category": "backend",
@@ -130,18 +131,19 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-BACKEND"
+        "C-BACKEND",
+        "C-ACCOUNT"
       ],
       "retrieved_card_ids": [],
       "hit_at_2": true
     },
     {
       "id": "TRI-07",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "backend",
       "expected_priority": "high",
       "final_category": "backend",
-      "final_priority": "medium",
+      "final_priority": "high",
       "summary": "Після успішного збереження записи зникають з бази. Підтверджено втрату даних.",
       "source": "rule_based",
       "raw_valid": "N/A",
@@ -157,7 +159,7 @@
     },
     {
       "id": "TRI-08",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "backend",
       "expected_priority": "medium",
       "final_category": "backend",
@@ -177,7 +179,7 @@
     },
     {
       "id": "TRI-09",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "backend",
       "expected_priority": "medium",
       "final_category": "backend",
@@ -190,18 +192,19 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-BACKEND"
+        "C-BACKEND",
+        "C-ACCOUNT"
       ],
       "retrieved_card_ids": [],
       "hit_at_2": true
     },
     {
       "id": "TRI-10",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "backend",
       "expected_priority": "low",
       "final_category": "backend",
-      "final_priority": "medium",
+      "final_priority": "low",
       "summary": "API повертає зайвий крайній пробіл у необов’язковому текстовому полі; клієнт його ігнорує, робота не порушена.",
       "source": "rule_based",
       "raw_valid": "N/A",
@@ -217,10 +220,10 @@
     },
     {
       "id": "TRI-11",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "account",
       "expected_priority": "high",
-      "final_category": "other",
+      "final_category": "account",
       "final_priority": "high",
       "summary": "Усі користувачі втратили можливість входу. Скидання пароля не допомагає, обхідного шляху немає.",
       "source": "rule_based",
@@ -230,17 +233,18 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
+        "C-ACCOUNT",
         "C-OTHER"
       ],
       "retrieved_card_ids": [],
-      "hit_at_2": false
+      "hit_at_2": true
     },
     {
       "id": "TRI-12",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "account",
       "expected_priority": "medium",
-      "final_category": "other",
+      "final_category": "account",
       "final_priority": "medium",
       "summary": "Посилання для скидання пароля одного користувача прострочене. Повторний запит надсилає робоче посилання.",
       "source": "rule_based",
@@ -250,14 +254,14 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-OTHER"
+        "C-ACCOUNT"
       ],
       "retrieved_card_ids": [],
-      "hit_at_2": false
+      "hit_at_2": true
     },
     {
       "id": "TRI-13",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "account",
       "expected_priority": "high",
       "final_category": "account",
@@ -277,10 +281,10 @@
     },
     {
       "id": "TRI-14",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "account",
       "expected_priority": "medium",
-      "final_category": "other",
+      "final_category": "account",
       "final_priority": "medium",
       "summary": "Один учасник не має потрібного дозволу. Решта команди може виконати дію замість нього.",
       "source": "rule_based",
@@ -290,14 +294,14 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-OTHER"
+        "C-ACCOUNT"
       ],
       "retrieved_card_ids": [],
-      "hit_at_2": false
+      "hit_at_2": true
     },
     {
       "id": "TRI-15",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "account",
       "expected_priority": "low",
       "final_category": "account",
@@ -317,7 +321,7 @@
     },
     {
       "id": "TRI-16",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "other",
       "expected_priority": "low",
       "final_category": "other",
@@ -330,18 +334,19 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-OTHER"
+        "C-OTHER",
+        "C-BACKEND"
       ],
       "retrieved_card_ids": [],
       "hit_at_2": true
     },
     {
       "id": "TRI-17",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "other",
       "expected_priority": "low",
       "final_category": "other",
-      "final_priority": "medium",
+      "final_priority": "low",
       "summary": "Просимо додати нову можливість експорту у PDF. Наявних несправностей немає.",
       "source": "rule_based",
       "raw_valid": "N/A",
@@ -350,14 +355,15 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-OTHER"
+        "C-OTHER",
+        "C-BACKEND"
       ],
       "retrieved_card_ids": [],
       "hit_at_2": true
     },
     {
       "id": "TRI-18",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "other",
       "expected_priority": "medium",
       "final_category": "other",
@@ -377,7 +383,7 @@
     },
     {
       "id": "TRI-19",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "other",
       "expected_priority": "high",
       "final_category": "account",
@@ -390,14 +396,14 @@
       "provider_calls": 0,
       "latency_ms": 0,
       "selected_card_ids": [
-        "C-OTHER"
+        "C-ACCOUNT"
       ],
       "retrieved_card_ids": [],
-      "hit_at_2": true
+      "hit_at_2": false
     },
     {
       "id": "TRI-20",
-      "run_id": "rules-run1",
+      "run_id": "rules-run2",
       "expected_category": "other",
       "expected_priority": "low",
       "final_category": "other",
