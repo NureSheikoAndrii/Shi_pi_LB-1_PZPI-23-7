@@ -119,8 +119,10 @@ def get_issue(db_path: str, issue_id: int) -> dict | None:
         return dict(row) if row else None
     finally:
         conn.close()
-
+---
 ## app/routes.py
+---
+
 """HTTP layer: converts service results to HTTP responses."""
 from __future__ import annotations
 
