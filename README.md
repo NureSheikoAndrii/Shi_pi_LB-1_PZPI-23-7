@@ -46,4 +46,33 @@
 
 ## Відео-захист
 
-Посилання на відео: 
+Посилання на відео:
+
+## ЛР4 — AI-компонент (FR-08)
+
+### Запуск без мережі
+
+```bash
+source .venv/Scripts/activate
+TRIAGE_PROVIDER=disabled TRIAGE_ALGORITHM=base python -m uvicorn app.main:app --reload
+```
+
+### Тести (T1 + нові)
+
+```bash
+python -m pytest -q                              # 85 passed
+python -m pytest tests/test_triage_agent.py -q   # 6 passed
+```
+
+### Оцінювач
+
+```bash
+python scripts/evaluate_triage.py --run-id rules-run2
+# або: python -m scripts.evaluate_triage --run-id rules-run2
+```
+
+### Перемикач агента
+
+- `TRIAGE_ALGORITHM=base` (дефолт) — базовий алгоритм;
+- `TRIAGE_ALGORITHM=agent` — агентний режим (`finish` / `lookup_card`);
+- `TRIAGE_PROVIDER=disabled|mock|llm` — режим провайдера.

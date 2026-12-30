@@ -1,0 +1,10 @@
+fr_id,user_story,acceptance_criterion,route,test
+FR-08,US-AI-1,AC-AI-01,POST /issues/{id}/triage,tests/test_triage_api.py::test_triage_disabled_returns_rules
+FR-08,US-AI-1,AC-AI-02,POST /issues/{id}/triage,tests/test_triage_classifier.py::test_rule_classifier_on_dev
+FR-08,US-AI-2,AC-AI-03,POST /issues/{id}/triage,tests/test_triage_api.py::test_triage_does_not_change_issue_or_comments
+FR-08,US-AI-1,AC-AI-04,POST /issues/{id}/triage,tests/test_triage_api.py::test_triage_404_on_unknown_issue
+FR-08,US-AI-3,AC-AI-05,POST /issues/{id}/triage,tests/test_triage_service.py::test_disabled_returns_rules_without_provider_call
+FR-08,US-AI-4,AC-AI-06,POST /issues/{id}/triage,tests/test_triage_service.py::test_mock_timeout_falls_back
+FR-08,US-AI-5,AC-AI-07,POST /issues/{id}/triage,tests/test_triage_cards.py::test_hit_at_2_on_test_set
+FR-08,US-AI-6,AC-AI-08,scripts/evaluate_triage.py,reports/lr4/eval-rules.json
+FR-08,US-AI-7,AC-AI-09,POST /issues/{id}/triage,tests/test_triage_agent.py::test_agent_lookup_then_finish

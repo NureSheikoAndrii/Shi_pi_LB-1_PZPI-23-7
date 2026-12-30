@@ -52,3 +52,11 @@ Contract source of truth: docs/requirements.md and docs/api-contract.md.
   * Pure functions matches_status(issue, value) and matches_priority(issue, value):
     value=None -> True (do not filter); else exact equality; no DB access, no mutation.
 - Tests: T04, T05, T06
+
+## Зріз E — Рекомендація FR-08 (ЛР4)
+
+- **API:** `POST /issues/{id}/triage` (без body); відповідь — `TriageResponse`.
+- **Критерії приймання:** AC-AI-01…AC-AI-09 (`docs/requirements.md`).
+- **Дозволені файли:** `app/triage/*`, `app/routes.py`, `app/main.py`, `tests/test_triage_*.py`, `data/category_cards.json`, `scripts/evaluate_triage.py`.
+- **Заборонено:** змінювати специфікацію ЛР1–ЛР3; мутувати заявку/коментарі; додавати залежності.
+- **Тести:** `tests/test_triage_api.py`, `test_triage_service.py`, `test_triage_classifier.py`, `test_triage_cards.py`, `test_triage_agent.py`, `test_triage_injection.py`.

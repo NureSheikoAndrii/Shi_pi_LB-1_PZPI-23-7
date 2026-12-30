@@ -1,0 +1,60 @@
+[
+  {
+    "issue": "TRI-03",
+    "algorithm": "base",
+    "provider_calls": 1,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "category": "frontend",
+    "priority": "low",
+    "retrieved_card_ids": [
+      "C-FRONTEND"
+    ],
+    "latency_ms": 0,
+    "n_prompts": 1
+  },
+  {
+    "issue": "TRI-03",
+    "algorithm": "agent",
+    "provider_calls": 1,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "category": "frontend",
+    "priority": "low",
+    "retrieved_card_ids": [],
+    "latency_ms": 1,
+    "n_prompts": 1
+  },
+  {
+    "issue": "TRI-13",
+    "algorithm": "base",
+    "provider_calls": 1,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "category": "account",
+    "priority": "high",
+    "retrieved_card_ids": [
+      "C-ACCOUNT"
+    ],
+    "latency_ms": 0,
+    "n_prompts": 1
+  },
+  {
+    "issue": "TRI-13",
+    "algorithm": "agent",
+    "provider_calls": 2,
+    "source": "mock",
+    "fallback_used": false,
+    "error_code": null,
+    "category": "account",
+    "priority": "high",
+    "retrieved_card_ids": [
+      "C-ACCOUNT"
+    ],
+    "latency_ms": 2,
+    "n_prompts": 2
+  }
+]
