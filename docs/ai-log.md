@@ -378,3 +378,17 @@ docs/api-contract.md (§4), SKILL.md, references/slices.md (Slice D).
 - **Рішення студента:** прийнято; використано для перевірки тестів `test_triage_*.py`.
 - **Результат:** `85 passed`, `ruff` clean, `bandit` — без нових справжніх findings.
 - **Висновок:** зріз E описує FR-08 і дає асистенту обмежений контекст для майбутніх змін.
+
+## Запис (ЛР4): rules-run1 → rules-run2
+
+- **Пропозиція асистента:** розширити keywords карток і сигнали пріоритету формами/основами після аналізу `rules-run1`.
+- **Рішення студента:** прийнято; `rules-run1` збережено окремо (`eval-rules-run1.*`, `rules-run1-analysis.md`), `rules-run2` — окремий прогін.
+- **Результат:** accuracy_category 0.70→0.95, accuracy_priority 0.70→0.90, accuracy_both 0.45→0.85, Hit@2 0.75→0.95; 2 залишкові промахи (TRI-04, TRI-19) описані в `rules-run2-analysis.md`.
+- **Висновок:** уточнення правил дало приріст; подальша «підгонка» під 2 заявки була б перенавчанням.
+
+## Запис (ЛР4): агентний режим
+
+- **Пропозиція асистента:** `ReadCard`/`Finish` через `TypeAdapter(discriminator="action")`, ≤2 виклики, другий лише `Finish`.
+- **Рішення студента:** прийнято; реалізовано `app/triage/agent.py` + `agent_service.py`, тести `test_triage_agent.py` (6).
+- **Результат:** TRI-03 — `finish` одразу (1 виклик); TRI-13 — `lookup_card C-ACCOUNT` → `finish` (2 виклики, другий prompt містить текст картки); повторний `lookup_card` → `invalid_output` → fallback.
+- **Висновок:** застосунок коректно виконує обрані дії; якість самостійного вибору моделі — N/A (MockLLM).

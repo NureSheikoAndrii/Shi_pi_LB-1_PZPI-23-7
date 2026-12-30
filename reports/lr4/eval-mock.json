@@ -1,0 +1,196 @@
+{
+  "summary": {
+    "run_id": "mock-run1",
+    "n": 20,
+    "note": "synthetic MockLLM (schema-valid responses); not a real LLM quality estimate",
+    "valid_raw_fraction": 1.0,
+    "fallback_fraction": 0.0,
+    "latency_ms": {
+      "median": 0.0,
+      "max": 0,
+      "n": 20
+    }
+  },
+  "results": [
+    {
+      "id": "TRI-01",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-02",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-03",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-04",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-05",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-06",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-07",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-08",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-09",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-10",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-11",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-12",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-13",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-14",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-15",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-16",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-17",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-18",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-19",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    },
+    {
+      "id": "TRI-20",
+      "run_id": "mock-run1",
+      "source": "mock",
+      "fallback_used": false,
+      "error_code": null,
+      "provider_calls": 1,
+      "latency_ms": 0
+    }
+  ]
+}
