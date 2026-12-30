@@ -46,7 +46,9 @@ class CommentOut(BaseModel):
     text: str
     created_at: str
 
+---
 app/services.py (додано в кінець)
+---
 
 def add_comment(db_path: str, issue_id: int, author_id: int, text: str) -> tuple[str, dict | None]:
     """
@@ -97,7 +99,9 @@ def list_comments(db_path: str, issue_id: int) -> tuple[str, list[dict] | None]:
     finally:
         conn.close()
 
+---
 app/routes.py (оновлений імпорт + два маршрути)
+===
 from .schemas import CommentCreate, IssueCreate, IssuePatch, StatusUpdate
 
 @router.post("/issues/{issue_id}/comments", status_code=201)
@@ -117,8 +121,9 @@ def list_comments(issue_id: int, request: Request):
         raise HTTPException(status_code=404, detail="Issue not found")
     return comments
 
-
+---
 tests/test_comments.py
+---
 """Slice C tests: T11, T12 (comments) + existing users_seeded."""
 
 
@@ -192,7 +197,9 @@ def test_comment_unknown_issue_and_closed_allowed(client):
     assert r.status_code == 201
     assert r.json()["author_id"] == 2
 
+---
 $ python -m pytest -q
+---
 ...................                                                      [100%]
 19 passed, 1 warning in 1.48s
 
