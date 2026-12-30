@@ -397,3 +397,32 @@ GET /issues?status=OPEN&priority=high
 ```
 
 ---
+
+
+---
+
+## 11. POST /issues/{id}/triage
+
+**Призначення:** отримати AI-пораду (категорія, пріоритет, підсумок) для наявної заявки. Виклик **не змінює** заявку й коментарі.
+
+**Path-параметр:** `id` (int, >0).
+
+**Body:** не потрібен.
+
+**Response 200:**
+
+```json
+{
+  "issue_id": 1,
+  "suggestion": {
+    "category": "frontend",
+    "priority": "low",
+    "summary": "Іконка Help зміщується на один піксель; усі дії працюють."
+  },
+  "source": "rule_based",
+  "fallback_used": true,
+  "error_code": "disabled",
+  "needs_review": true,
+  "retrieved_card_ids": [],
+  "latency_ms": 0
+}

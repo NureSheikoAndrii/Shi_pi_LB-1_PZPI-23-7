@@ -133,3 +133,16 @@ FR-08 (AI-рекомендація) — **тільки ЛР4**, без реал�
 | NFR-03 | Ізоляція тестової бази від робочої | Окремий файл `test.db`; тести не торкаються `app.db` |
 | NFR-04 | Відсутність секретів у репозиторії | `.gitignore` для `.env`, `*.db`; перевірка `git log` |
 | NFR-05 | Працездатність обліку заявок без LLM | Усі FR-01…FR-07 працюють без виклику AI; AI — лише ЛР4 |
+
+
+### FR-08 — критерії приймання (ЛР4)
+
+- **AC-AI-01.** `POST /issues/{id}/triage` для наявної заявки повертає `200` з полями: `issue_id`, `suggestion{category, priority, summary}`, `source`, `fallback_used`, `error_code`, `needs_review`, `retrieved_card_ids`, `latency_ms`.
+- **AC-AI-02.** `suggestion.category` ∈ {`frontend`, `backend`, `account`, `other`}; `suggestion.priority` ∈ {`low`, `medium`, `high`}; `summary` — рядок 1–160 символів після trim.
+- **AC-AI-03.** `needs_review` завжди `true`. Виклик не змінює заявку й коментарі (порівняння `GET` до/після).
+- **AC-AI-04.** Якщо заявки немає — `404` до будь-якого звернення до провайдера.
+- **AC-AI-05.** `provider=disabled` → `source=rule_based`, `fallback_used=true`, `error_code=disabled`, 0 викликів провайдера.
+- **AC-AI-06.** `provider=mock` → валідна відповідь двійника дає `source=mock`, `fallback_used=false`, `error_code=null`; тайм-аут → `timeout`; пошкоджений JSON / >4096 байт / порушення схеми → `invalid_output`; недоступність → `unavailable`. У всіх помилкових випадках — порада за правилами, `source=rule_based`, `fallback_used=true`.
+- **AC-AI-07.** Для запиту до провайдера добирається до 2 карток із `data/category_cards.json`; `retrieved_card_ids` містить саме ті картки, чиї тексти передано. Якщо збігів немає — лише `C-OTHER`.
+- **AC-AI-08.** Hit@2 на 20 контрольних заявках і accuracy категорії/пріоритету/обох обчислюються скриптом `scripts/evaluate_triage.py`.
+- **AC-AI-09.** Агентний режим: агент або одразу `finish`, або `lookup_card` (одна картка) → застосунок передає текст картки → `finish`. Ліміт кроків.

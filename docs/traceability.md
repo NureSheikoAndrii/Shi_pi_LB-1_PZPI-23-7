@@ -16,6 +16,8 @@
 | FR-06 | US-06 / AC-06-01, AC-06-02, AC-06-03 | `POST /issues/{id}/comments`, `GET /issues/{id}/comments` | `test_comment_create_and_list`, `test_comment_unknown_issue_and_closed_allowed` |
 | FR-07 | US-07 / AC-07-01…AC-07-04 | SQLite + `schemas` | `test_persistence_after_restart`, `test_list_and_get_issue` |
 
+| FR-08 / AC-AI-01…09 | POST /issues/{id}/triage | tests/test_triage_api.py, tests/test_triage_service.py, tests/test_triage_classifier.py, tests/test_triage_cards.py, tests/test_triage_agent.py | scripts/evaluate_triage.py, reports/lr4/ |
+
 **FR-08** (AI-рекомендація) — US-08, без реалізації в ЛР1–ЛР3. Точка підключення — `architecture.md`, розділ 3; ADR-02. Тест — у ЛР4.
 
 ---
