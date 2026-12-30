@@ -92,3 +92,17 @@ def list_comments(issue_id: int, request: Request):
     if outcome == "not_found":
         raise HTTPException(status_code=404, detail="Issue not found")
     return comments
+
+
+@router.post("/issues/{issue_id}/triage")
+def triage_issue(issue_id: int, request: Request):
+    from .triage.service import triage_issue as _triage
+
+    provider = getattr(request.app.state, "provider", None)
+    mode = getattr(request.app.state, "provider_mode", "disabled")
+    outcome, resp = _triage(
+        request.app.state.db_path, issue_id, provider, mode
+    )
+    if outcome == "not_found":
+        raise HTTPException(status_code=404, detail="Issue not found")
+    return resp.model_dump()
