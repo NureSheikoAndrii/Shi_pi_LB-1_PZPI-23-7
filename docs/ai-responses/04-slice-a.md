@@ -120,7 +120,7 @@ def get_issue(db_path: str, issue_id: int) -> dict | None:
     finally:
         conn.close()
 ---
-## app/routes.pys.py`
+app/routes.py
 ---
 
 """HTTP layer: converts service results to HTTP responses."""
@@ -165,8 +165,9 @@ def get_issue(issue_id: int, request: Request):
         raise HTTPException(status_code=404, detail="Issue not found")
     return issue
 
-
-## tests/test_issues.py
+---
+tests/test_issues.py
+---
 """Slice A tests: T01, T02, T03."""
 import pytest
 
@@ -229,7 +230,9 @@ def test_empty_list_returns_empty_array(client):
     assert r.status_code == 200
     assert r.json() == []
 
-## $ python -m pytest -q
+---
+$ python -m pytest -q
+---
 ..........                                                               [100%]
 10 passed, 1 warning in 0.64s
 
